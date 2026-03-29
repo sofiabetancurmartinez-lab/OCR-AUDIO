@@ -8,14 +8,15 @@ import numpy as np
 import pytesseract
 from PIL import Image
 from gtts import gTTS
-from googletrans import Translator
+from deep_translator import GoogleTranslator
 
 
 text=" "
 
 def text_to_speech(input_language, output_language, text, tld):
-    translation = translator.translate(text, src=input_language, dest=output_language)
-    trans_text = translation.text
+    translator = GoogleTranslator(source=input_language, target=output_language)
+    translation = translator.translate(text)
+    trans_text = translation
     tts = gTTS(trans_text, lang=output_language, tld=tld, slow=False)
     try:
         my_file_name = text[0:20]
@@ -98,7 +99,6 @@ with st.sidebar:
       except:
           pass
       #st.title("Text to speech")
-      translator = Translator()
       
       #text = st.text_input("Enter text")
       in_lang = st.selectbox(
@@ -130,7 +130,7 @@ with st.sidebar:
           output_language = "bn"
       elif out_lang == "koreano":
           output_language = "ko"
-      elif out_lang == "Chinese":
+      elif out_lang == "Mandarin":
           output_language = "zh-cn"
       elif out_lang == "Japones":
           output_language = "ja"
